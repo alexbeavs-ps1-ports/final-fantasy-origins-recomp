@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "Final Fantasy Origins",
+    "id": "SLUS-01541",
+    "boot_exe": "SLUS_015.41"
+  },
+  "marketing": {
+    "description": "",
+    "publisher": "",
+    "year": "",
+    "region": "USA",
+    "players": 1
+  },
+  "rom_identity": {
+    "cue_name": "Final Fantasy Origins (USA) (Rev 1).cue",
+    "bin_name": "Final Fantasy Origins (USA) (Rev 1).bin",
+    "track_counts": [
+      1
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 589557024,
+      "md5": "03885810a2a577fa47dcf6c58dea75c0",
+      "sha1": "057cc9316529c873070faad72f466d9aa0f7a852",
+      "crc32": "7daa9f2f"
+    },
+    "disc_fp": "1fcf46101c1edf322b3c610474dbdc23f3f72f974110e552f5ebb3bd1540003c"
+  },
+  "exe": {
+    "load_address": "0x80160000",
+    "entry_pc": "0x8017675C",
+    "text_size": "0x00034800",
+    "stack_base": "0x801FFFF0"
+  },
+  "seeds": {
+    "count": 165,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [
+    "cue has only 1 TRACK — Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}

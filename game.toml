@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Final Fantasy Origins"
+id = "SLUS-01541"
+players = 1
+exe = "disc/SLUS_015.41"
+disc = "disc/Final Fantasy Origins (USA) (Rev 1).cue"
+discs = ["disc/Final Fantasy Origins (USA) (Rev 1).cue"]
+disc_serials = ["SLUS-01541"]
+load_address = "0x80160000"
+entry_pc = "0x8017675C"
+text_size = "0x00034800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Final Fantasy Origins (USA) (Rev 1).bin"
+cue_name = "Final Fantasy Origins (USA) (Rev 1).cue"
+boot_exe = "SLUS_015.41"
+known_sizes = [589557024]
+known_md5 = [
+  "03885810a2a577fa47dcf6c58dea75c0",
+]
+known_sha1 = [
+  "057cc9316529c873070faad72f466d9aa0f7a852",
+]
+known_crc32 = [
+  "7daa9f2f",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH1001.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Final Fantasy Origins Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "1fcf46101c1edf322b3c610474dbdc23f3f72f974110e552f5ebb3bd1540003c"
